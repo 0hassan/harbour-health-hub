@@ -26,6 +26,13 @@ if (strtotime($date) < strtotime('today')) {
     exit;
 }
 
+// Must not be more than 90 days in the future
+if (strtotime($date) > strtotime('+90 days')) {
+    http_response_code(400);
+    echo json_encode(['error' => 'Bookings are only available within the next 90 days.']);
+    exit;
+}
+
 $pdo = getDB();
 
 if ($service) {

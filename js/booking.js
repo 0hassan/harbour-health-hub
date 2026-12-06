@@ -56,8 +56,17 @@
     return d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  // ── Debounce helper ──────────────────────────────────────
+  function debounce(fn, ms) {
+    let timer;
+    return function (...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), ms);
+    };
+  }
+
   // ── Check slots ───────────────────────────────────────────
-  checkSlotsBtn.addEventListener('click', async function () {
+  const checkSlots = debounce(async function () {
     const service = serviceSelect.value;
     const date    = dateInput.value;
 
@@ -139,13 +148,16 @@
 
     } catch (err) {
       slotLoading.style.display = 'none';
-      slotNone.textContent = 'Could not load slots. Please try again.';
+      slotNone.textContent = 'Could not load slots. Please check your connection and try again.';
+      slotNone.setAttribute('role', 'alert');
       slotNone.style.display = 'block';
     } finally {
       checkSlotsBtn.disabled = false;
       checkSlotsBtn.textContent = 'Check Availability';
     }
-  });
+  }, 300);
+
+  checkSlotsBtn.addEventListener('click', checkSlots);
 
   // ── Booking form submit ───────────────────────────────────
   bookingForm.addEventListener('submit', async function (e) {
