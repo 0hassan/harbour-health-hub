@@ -31,6 +31,10 @@
 After initial testing, the following improvements were made based on test results.
 See the `develop` branch and PR for the before/after diff.
 
-| Issue Found | Test ID | Change Made |
-|------------|---------|------------|
-| (Record issues found during your test run here) | | |
+| Issue Found | Test ID | Change Made | Branch |
+|------------|---------|------------|--------|
+| Booking form columns overflow on mobile 375px — fields side-by-side, horizontal scroll | T11 | Added `@media (max-width:600px)` rule forcing `.grid-2` to single column; reduced `.booking-panel` padding to 16px | `develop` |
+| Check Availability button could be double-clicked rapidly, firing multiple API requests | T04 | Added 300ms `debounce()` wrapper on `checkSlots` handler in `js/booking.js` | `develop` |
+| Slot error message on network failure gave no indication of cause | T04 | Improved error text to "check your connection"; added `role="alert"` for screen reader announcement | `develop` |
+| Form error `<span>` elements had no programmatic link to their inputs | T16 | Added `aria-describedby` and `role="alert"` to all 4 required booking fields | `develop` |
+| Slot API accepted dates 10+ years in the future, could pollute DB | T10 | Added 90-day forward limit in `api/slots.php` with 400 error response | `develop` |

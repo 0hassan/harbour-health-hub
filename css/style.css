@@ -435,6 +435,11 @@ p  { margin-bottom: 1rem; }
 .booking-panel h3 { margin-bottom: 20px; color: var(--navy); }
 
 @media (max-width: 900px) { .booking-layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .booking-panel { padding: 20px 16px; }
+  .booking-layout { gap: 24px; }
+  .grid-2 { grid-template-columns: 1fr !important; }
+}
 
 /* -- Forms -------------------------------------------------- */
 .form-group { margin-bottom: 20px; }
