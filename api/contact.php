@@ -17,8 +17,10 @@ require_once dirname(__DIR__) . '/db.php';
 
 $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
 
-function clean(string $val): string {
-    return htmlspecialchars(strip_tags(trim($val)), ENT_QUOTES, 'UTF-8');
+// Sanitise helpers — strip_tags/trim only; htmlspecialchars applied at display time, NOT before DB storage
+function sanitise($val): string {
+    if (!is_string($val)) return '';
+    return strip_tags(trim($val));
 }
 
 $required = ['name', 'email', 'subject', 'message'];
@@ -30,11 +32,20 @@ foreach ($required as $f) {
     }
 }
 
-$name    = clean($input['name']);
+// Type-check string fields before sanitising
+foreach (['name', 'subject', 'message'] as $f) {
+    if (!is_string($input[$f])) {
+        http_response_code(422);
+        echo json_encode(['error' => "Invalid value for: $f"]);
+        exit;
+    }
+}
+
+$name    = sanitise($input['name']);
 $email   = filter_var(trim($input['email']), FILTER_SANITIZE_EMAIL);
-$phone   = clean($input['phone'] ?? '');
-$subject = clean($input['subject']);
-$message = clean($input['message']);
+$phone   = sanitise($input['phone'] ?? '');
+$subject = sanitise($input['subject']);
+$message = sanitise($input['message']);
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
@@ -62,7 +73,8 @@ $stmt->execute([
     ':message' => $message,
 ]);
 
+$safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
 echo json_encode([
     'success' => true,
-    'message' => "Thank you, $name! We'll be in touch within 24 hours.",
+    'message' => "Thank you, {$safeName}! We'll be in touch within 24 hours.",
 ]);

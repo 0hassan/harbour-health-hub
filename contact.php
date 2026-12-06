@@ -9,7 +9,7 @@ require_once 'includes/header.php';
 <section class="page-header">
   <div class="container">
     <nav aria-label="Breadcrumb" class="breadcrumb">
-      <a href="/">Home</a> &rsaquo; Contact
+      <a href="/harbour-health-hub/">Home</a> &rsaquo; Contact
     </nav>
     <h1>Contact Us</h1>
     <p>We'd love to hear from you. Send us a message or visit us at the hub.</p>

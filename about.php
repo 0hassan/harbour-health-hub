@@ -8,7 +8,7 @@ require_once 'includes/header.php';
 <section class="page-header">
   <div class="container">
     <nav aria-label="Breadcrumb" class="breadcrumb">
-      <a href="/">Home</a> &rsaquo; About
+      <a href="/harbour-health-hub/">Home</a> &rsaquo; About
     </nav>
     <h1>About Harbour Health Hub</h1>
     <p>Community wellness at the heart of Sydney since 2022.</p>

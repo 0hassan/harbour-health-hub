@@ -34,13 +34,15 @@
     });
   }
 
-  // ── Smooth scroll for anchor links ─────────────────────────
+  // ── Smooth scroll for anchor links (skip-link excluded so T18 works) ──
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    if (link.classList.contains('skip-link')) return;   // let skip-link navigate natively
     link.addEventListener('click', function (e) {
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.focus({ preventScroll: true });          // move focus to target
       }
     });
   });

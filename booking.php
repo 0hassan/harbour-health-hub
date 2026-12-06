@@ -10,7 +10,7 @@ require_once 'includes/header.php';
 <section class="page-header">
   <div class="container">
     <nav aria-label="Breadcrumb" class="breadcrumb">
-      <a href="/">Home</a> &rsaquo; Book a Session
+      <a href="/harbour-health-hub/">Home</a> &rsaquo; Book a Session
     </nav>
     <h1>Book a Session</h1>
     <p>Choose your service, pick a date and select an available slot. Instant confirmation.</p>
