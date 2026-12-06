@@ -1,0 +1,15 @@
+# Never commit DB credentials
+config.php
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+error_log
