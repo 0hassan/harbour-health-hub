@@ -33,7 +33,7 @@ foreach ($required as $f) {
 }
 
 // Type-check string fields before sanitising
-foreach (['name', 'subject', 'message'] as $f) {
+foreach (['name', 'email', 'subject', 'message'] as $f) {
     if (!is_string($input[$f])) {
         http_response_code(422);
         echo json_encode(['error' => "Invalid value for: $f"]);
@@ -46,6 +46,22 @@ $email   = filter_var(trim($input['email']), FILTER_SANITIZE_EMAIL);
 $phone   = sanitise($input['phone'] ?? '');
 $subject = sanitise($input['subject']);
 $message = sanitise($input['message']);
+
+// Length limits match the DB columns (strict SQL mode would otherwise throw an uncaught PDOException)
+$limits = [
+    'Name'         => [$name, 120],
+    'Email'        => [$email, 120],
+    'Phone number' => [$phone, 20],
+    'Subject'      => [$subject, 200],
+    'Message'      => [$message, 5000],
+];
+foreach ($limits as $label => [$value, $max]) {
+    if (mb_strlen($value) > $max) {
+        http_response_code(422);
+        echo json_encode(['error' => "$label is too long (max $max characters)."]);
+        exit;
+    }
+}
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
@@ -73,8 +89,8 @@ $stmt->execute([
     ':message' => $message,
 ]);
 
-$safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+// Plain text in JSON: the page renders it with textContent, so HTML-encoding here would show as &#039;
 echo json_encode([
     'success' => true,
-    'message' => "Thank you, {$safeName}! We'll be in touch within 24 hours.",
+    'message' => "Thank you, {$name}! We'll be in touch within 24 hours.",
 ]);

@@ -88,13 +88,13 @@ require_once 'includes/header.php';
             <div class="grid-2" style="gap:16px;">
               <div class="form-group">
                 <label for="first-name">First Name <span class="req" aria-label="required">*</span></label>
-                <input type="text" class="form-control" id="first-name" name="first_name"
+                <input type="text" class="form-control" id="first-name" name="first_name" maxlength="60"
                        autocomplete="given-name" aria-required="true" aria-describedby="fn-error" placeholder="e.g. Sarah">
                 <span class="form-error" id="fn-error" role="alert">Please enter your first name.</span>
               </div>
               <div class="form-group">
                 <label for="last-name">Last Name <span class="req" aria-label="required">*</span></label>
-                <input type="text" class="form-control" id="last-name" name="last_name"
+                <input type="text" class="form-control" id="last-name" name="last_name" maxlength="60"
                        autocomplete="family-name" aria-required="true" aria-describedby="ln-error" placeholder="e.g. Mitchell">
                 <span class="form-error" id="ln-error" role="alert">Please enter your last name.</span>
               </div>
@@ -102,14 +102,14 @@ require_once 'includes/header.php';
 
             <div class="form-group">
               <label for="email">Email Address <span class="req" aria-label="required">*</span></label>
-              <input type="email" class="form-control" id="email" name="email"
+              <input type="email" class="form-control" id="email" name="email" maxlength="120"
                      autocomplete="email" aria-required="true" aria-describedby="email-error" placeholder="you@example.com">
               <span class="form-error" id="email-error" role="alert">Please enter a valid email address.</span>
             </div>
 
             <div class="form-group">
               <label for="phone">Phone Number <span class="req" aria-label="required">*</span></label>
-              <input type="tel" class="form-control" id="phone" name="phone"
+              <input type="tel" class="form-control" id="phone" name="phone" maxlength="20"
                      autocomplete="tel" aria-required="true" aria-describedby="phone-error" placeholder="+61 4xx xxx xxx">
               <span class="form-error" id="phone-error" role="alert">Please enter your phone number.</span>
             </div>

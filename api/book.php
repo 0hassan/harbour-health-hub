@@ -38,7 +38,7 @@ foreach ($required as $field) {
 }
 
 // Type-check string fields before sanitising (array inputs cause fatal TypeError)
-foreach (['first_name', 'last_name', 'phone'] as $field) {
+foreach (['first_name', 'last_name', 'email', 'phone'] as $field) {
     if (!is_string($input[$field])) {
         http_response_code(422);
         echo json_encode(['error' => "Invalid value for: $field"]);
@@ -52,11 +52,19 @@ $lastName   = sanitise($input['last_name']);
 $email      = filter_var(trim($input['email']), FILTER_SANITIZE_EMAIL);
 $phone      = sanitise($input['phone']);
 
-// Phone length check (DB column is VARCHAR 20)
-if (mb_strlen($phone) > 20) {
-    http_response_code(422);
-    echo json_encode(['error' => 'Phone number is too long (max 20 characters).']);
-    exit;
+// Length limits match the DB columns (strict SQL mode would otherwise fail with a 500)
+$limits = [
+    'First name'   => [$firstName, 60],
+    'Last name'    => [$lastName, 60],
+    'Email'        => [$email, 120],
+    'Phone number' => [$phone, 20],
+];
+foreach ($limits as $label => [$value, $max]) {
+    if (mb_strlen($value) > $max) {
+        http_response_code(422);
+        echo json_encode(['error' => "$label is too long (max $max characters)."]);
+        exit;
+    }
 }
 $membership = in_array($input['membership'] ?? '', ['pay-as-you-go','standard','premium'])
               ? $input['membership']

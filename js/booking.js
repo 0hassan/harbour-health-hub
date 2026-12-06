@@ -214,14 +214,16 @@
           if (b.dataset.slotId === slotId) {
             const remaining = Math.max(0, parseInt(b.dataset.available || '0', 10) - 1);
             b.dataset.available = remaining;
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
             if (remaining === 0) {
               b.disabled = true;
-              b.classList.remove('active');
               b.textContent = 'Fully Booked';
+              b.setAttribute('aria-label', `${b.dataset.slotTime} — fully booked`);
             } else {
-              b.classList.remove('active');
-              // Update the displayed spots count in the button text
-              b.textContent = b.textContent.replace(/\d+ spots? left/i, `${remaining} spot${remaining === 1 ? '' : 's'} left`);
+              const spaces = `${remaining} space${remaining === 1 ? '' : 's'}`;
+              b.querySelector('small').textContent = spaces;
+              b.setAttribute('aria-label', `${b.dataset.slotTime} — ${spaces} available`);
             }
           }
         });

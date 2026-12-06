@@ -32,21 +32,21 @@ require_once 'includes/header.php';
 
             <div class="form-group">
               <label for="contact-name">Your Name <span class="req" aria-label="required">*</span></label>
-              <input type="text" class="form-control" id="contact-name" name="name"
+              <input type="text" class="form-control" id="contact-name" name="name" maxlength="120"
                      autocomplete="name" aria-required="true" placeholder="e.g. James Turner">
               <span class="form-error" id="name-error">Please enter your name.</span>
             </div>
 
             <div class="form-group">
               <label for="contact-email">Email Address <span class="req" aria-label="required">*</span></label>
-              <input type="email" class="form-control" id="contact-email" name="email"
+              <input type="email" class="form-control" id="contact-email" name="email" maxlength="120"
                      autocomplete="email" aria-required="true" placeholder="you@example.com">
               <span class="form-error" id="cemail-error">Please enter a valid email address.</span>
             </div>
 
             <div class="form-group">
               <label for="contact-phone">Phone Number</label>
-              <input type="tel" class="form-control" id="contact-phone" name="phone"
+              <input type="tel" class="form-control" id="contact-phone" name="phone" maxlength="20"
                      autocomplete="tel" placeholder="+61 4xx xxx xxx">
               <span class="form-hint">Optional — we'll call you back if needed.</span>
             </div>
@@ -69,7 +69,7 @@ require_once 'includes/header.php';
 
             <div class="form-group">
               <label for="contact-message">Message <span class="req" aria-label="required">*</span></label>
-              <textarea class="form-control" id="contact-message" name="message"
+              <textarea class="form-control" id="contact-message" name="message" maxlength="5000"
                         rows="5" aria-required="true"
                         placeholder="Tell us how we can help…"></textarea>
               <span class="form-error" id="message-error">Please enter a message (at least 10 characters).</span>
