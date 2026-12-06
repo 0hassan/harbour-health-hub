@@ -38,3 +38,16 @@ See the `develop` branch and PR for the before/after diff.
 | Slot error message on network failure gave no indication of cause | T04 | Improved error text to "check your connection"; added `role="alert"` for screen reader announcement | `develop` |
 | Form error `<span>` elements had no programmatic link to their inputs | T16 | Added `aria-describedby` and `role="alert"` to all 4 required booking fields | `develop` |
 | Slot API accepted dates 10+ years in the future, could pollute DB | T10 | Added 90-day forward limit in `api/slots.php` with 400 error response | `develop` |
+| T18 skip link appeared but did not move focus — smooth-scroll JS intercepted the click | T18 | Excluded `.skip-link` from smooth-scroll handler; added `tabindex="-1"` to `<main>` so native anchor focus lands correctly | `develop` |
+| Favicon 404 on every page load — no icon file or `<link>` tag in head | T14 | Created `favicon.svg` (teal "H" monogram); added `<link rel="icon">` to `includes/header.php` | `develop` |
+| API crashed (PHP fatal error, HTTP 200, exposed file path) when array passed for string fields | T05 | Replaced `clean(string $val)` with `sanitise($val)` accepting mixed types; added explicit `is_string()` checks returning 422 | `develop` |
+| Apostrophes stored as `&#039;` in DB and shown mangled in success messages (e.g. O'Brien → O&#039;Brien) | T05, T08 | Removed `htmlspecialchars()` from `sanitise()`; raw data stored in DB; HTML encoding applied only at display time | `develop` |
+| 31-character phone number gave misleading "Please try again" (DB column is VARCHAR 20, retry never works) | T05 | Added `mb_strlen($phone) > 20` check in `api/book.php`; returns 422 "Phone number is too long (max 20 characters)" | `develop` |
+| Group class (12-person Yoga) showed "Fully Booked" after first booking, locking out 11 remaining spots | T05 | Stored `slot.available` in `data-available`; after booking decrements count and only disables button when count reaches 0 | `develop` |
+| `<footer>` sat inside `<main>` — `</main>` closing tag missing in `includes/footer.php` | T16, T18 | Added `</main>` before `<footer>` in `includes/footer.php` | `develop` |
+| Breadcrumb "Home" link navigated to web server root `/` not app root `/harbour-health-hub/` | T02 | Updated `href="/"` → `href="/harbour-health-hub/"` in all four page files | `develop` |
+| `.git/config` and `schema.sql` publicly readable when folder is copied into htdocs | T14 | Created `.htaccess` blocking direct access to `.git/`, `*.sql`, `config.php`; disabled directory listing | `develop` |
+
+**T15 (Firefox):** Not tested — Firefox not installed on the test machine. All other test criteria met on Chrome (Chromium). Manual Firefox test recommended before final submission.
+
+**Wellness Green contrast note:** Measured contrast for `#3A8A3A` on white is 4.31:1, below the 4.5:1 WCAG AA threshold for normal text. This colour is used exclusively for tick/checkmark icons (non-text decoration), so it falls under the WCAG 1.4.11 Non-Text Contrast criterion (3:1 minimum) and passes.

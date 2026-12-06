@@ -15,6 +15,7 @@ $activePage      = $activePage      ?? '';
   <meta name="description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES) ?>">
   <title><?= htmlspecialchars($pageTitle, ENT_QUOTES) ?> | Harbour Health Hub</title>
   <link rel="stylesheet" href="/harbour-health-hub/css/style.css">
+  <link rel="icon" href="/harbour-health-hub/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -47,4 +48,4 @@ $activePage      = $activePage      ?? '';
   </div>
 </nav>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">

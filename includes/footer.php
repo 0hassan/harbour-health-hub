@@ -1,3 +1,5 @@
+</main><!-- /#main-content -->
+
 <!-- Footer -->
 <footer class="footer" role="contentinfo">
   <div class="container">

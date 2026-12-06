@@ -21,9 +21,10 @@ if (!$input) {
     $input = $_POST;
 }
 
-// Sanitise helpers
-function clean(string $val): string {
-    return htmlspecialchars(strip_tags(trim($val)), ENT_QUOTES, 'UTF-8');
+// Sanitise helpers — strip_tags/trim only; htmlspecialchars is applied at display time, NOT before DB storage
+function sanitise($val): string {
+    if (!is_string($val)) return '';
+    return strip_tags(trim($val));
 }
 
 // Required fields
@@ -36,15 +37,31 @@ foreach ($required as $field) {
     }
 }
 
+// Type-check string fields before sanitising (array inputs cause fatal TypeError)
+foreach (['first_name', 'last_name', 'phone'] as $field) {
+    if (!is_string($input[$field])) {
+        http_response_code(422);
+        echo json_encode(['error' => "Invalid value for: $field"]);
+        exit;
+    }
+}
+
 $slotId     = (int) $input['slot_id'];
-$firstName  = clean($input['first_name']);
-$lastName   = clean($input['last_name']);
+$firstName  = sanitise($input['first_name']);
+$lastName   = sanitise($input['last_name']);
 $email      = filter_var(trim($input['email']), FILTER_SANITIZE_EMAIL);
-$phone      = clean($input['phone']);
+$phone      = sanitise($input['phone']);
+
+// Phone length check (DB column is VARCHAR 20)
+if (mb_strlen($phone) > 20) {
+    http_response_code(422);
+    echo json_encode(['error' => 'Phone number is too long (max 20 characters).']);
+    exit;
+}
 $membership = in_array($input['membership'] ?? '', ['pay-as-you-go','standard','premium'])
               ? $input['membership']
               : 'pay-as-you-go';
-$notes      = clean($input['notes'] ?? '');
+$notes      = sanitise($input['notes'] ?? '');
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);

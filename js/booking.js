@@ -120,8 +120,9 @@
         btn.setAttribute('role', 'listitem');
         btn.setAttribute('aria-label', `${slot.slot_time_display} — ${slot.available} space${slot.available !== 1 ? 's' : ''} available`);
         btn.innerHTML = `<strong>${slot.slot_time_display}</strong><br><small>${slot.available} space${slot.available !== 1 ? 's' : ''}</small>`;
-        btn.dataset.slotId   = slot.id;
-        btn.dataset.slotTime = slot.slot_time_display;
+        btn.dataset.slotId     = slot.id;
+        btn.dataset.slotTime   = slot.slot_time_display;
+        btn.dataset.available  = slot.available;
 
         btn.addEventListener('click', function () {
           // Deselect all
@@ -208,12 +209,20 @@
         showAlert(bookingSuccess, `✓ ${data.message}`);
         bookingForm.reset();
         summaryPanel.style.display = 'none';
-        // Mark selected slot as booked
+        // Update slot button to reflect the booking (decrement remaining spots)
         slotList.querySelectorAll('.slot-btn').forEach(b => {
           if (b.dataset.slotId === slotId) {
-            b.disabled = true;
-            b.classList.remove('active');
-            b.textContent = 'Booked';
+            const remaining = Math.max(0, parseInt(b.dataset.available || '0', 10) - 1);
+            b.dataset.available = remaining;
+            if (remaining === 0) {
+              b.disabled = true;
+              b.classList.remove('active');
+              b.textContent = 'Fully Booked';
+            } else {
+              b.classList.remove('active');
+              // Update the displayed spots count in the button text
+              b.textContent = b.textContent.replace(/\d+ spots? left/i, `${remaining} spot${remaining === 1 ? '' : 's'} left`);
+            }
           }
         });
         selectedSlotId.value = '';
