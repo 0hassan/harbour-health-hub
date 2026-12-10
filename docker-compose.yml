@@ -1,0 +1,23 @@
+# One-command local setup: docker compose up -d  →  http://localhost:8080/harbour-health-hub/
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro   # runs on first start only
+    ports:
+      - "3307:3306"   # optional: connect from your machine on port 3307
+
+  web:
+    build: .
+    depends_on: [db]
+    environment:
+      DB_HOST: db
+      DB_NAME: harbour_health_hub
+      DB_USER: root
+      DB_PASS: root
+    volumes:
+      - ./:/var/www/html/harbour-health-hub   # site must live under /harbour-health-hub/
+    ports:
+      - "8080:80"

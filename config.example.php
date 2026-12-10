@@ -1,14 +1,14 @@
 <?php
 /**
  * Harbour Health Hub — Database Configuration
- * Copy this file to config.php and fill in your credentials.
- * config.php is listed in .gitignore and must NEVER be committed.
+ * Defaults suit XAMPP/MAMP/Laragon (MySQL on localhost, user root, blank password).
+ * Docker (docker-compose.yml) overrides them with environment variables.
  */
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'harbour_health_hub');
-define('DB_USER', 'root');       // Change to your MySQL username
-define('DB_PASS', '');           // Change to your MySQL password
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME', getenv('DB_NAME') ?: 'harbour_health_hub');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : ''); // MAMP default is 'root'
 define('DB_CHARSET', 'utf8mb4');
 
 // Site base URL (no trailing slash)

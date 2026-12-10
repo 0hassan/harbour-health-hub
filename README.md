@@ -34,27 +34,7 @@ A community wellness centre website built with PHP 8, MySQL and vanilla JS/CSS.
 
 ## Setup
 
-See **[TESTING.md](TESTING.md)** for full local setup instructions.
-
-Quick start:
-```bash
-# 1. Clone
-git clone https://github.com/0hassan/harbour-health-hub.git
-cd harbour-health-hub
-
-# 2. Drop folder in XAMPP htdocs
-# cp -r . /path/to/xampp/htdocs/harbour-health-hub
-
-# 3. Import database
-mysql -u root -p < schema.sql
-
-# 4. Configure
-cp config.example.php config.php
-# Edit config.php with your DB credentials
-
-# 5. Visit
-# http://localhost/harbour-health-hub/
-```
+See **[SETUP.md](SETUP.md)**: one command with Docker (`docker compose up -d --build` → http://localhost:8080/harbour-health-hub/), or XAMPP/MAMP/Laragon steps. Testing guide: [TESTING.md](TESTING.md).
 
 ## Colour Palette (WCAG 2.1 AA)
 
