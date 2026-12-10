@@ -25,6 +25,7 @@
           <li><a href="/harbour-health-hub/services.php#membership">Membership</a></li>
           <li><a href="/harbour-health-hub/about.php">About Us</a></li>
           <li><a href="/harbour-health-hub/contact.php">Contact</a></li>
+          <li><a href="/harbour-health-hub/login.php">Staff Login</a></li>
         </ul>
       </div>
       <div class="footer__col">

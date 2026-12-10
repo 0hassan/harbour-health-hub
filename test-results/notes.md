@@ -258,3 +258,29 @@ Not re-run: T11–T13 and T16–T18. None of the files they depend on changed ap
 Still open (all low severity): F9 impossible dates, F10–F12 ARIA details, F14 heading order, F15 logo label, F16 burger size, F17 email promise, F18 timezone, F20 rate limiting, F21 active-nav contrast 4.2:1.
 
 **Test plan: 19 pass · 0 fail · 1 not tested (T15 Firefox).** T05 and T08 now pass without the display bugs.
+
+---
+
+## Login module (added 2026-12-10)
+
+Staff login added: `login.php`, `admin.php` (dashboard), `logout.php`, `includes/auth.php`, a `users` table and a seed account in `schema.sql`, and a **Staff Login** link in the footer.
+
+- Passwords are stored as bcrypt hashes (`password_hash` / `password_verify`).
+- The session ID is regenerated on login, and the session cookie is HttpOnly with SameSite=Lax.
+- The login and logout forms carry a CSRF token. Logout is POST-only.
+- Every value on the dashboard is escaped with `htmlspecialchars`, and the page is sent with `Cache-Control: no-store`.
+- Known limit: there is no lockout after repeated failed logins.
+
+| # | Test | Expected | Result |
+|---|------|----------|--------|
+| L01 | Open `login.php` | Form with email + password | PASS ([screenshot](screenshots/login/L01-login-page.png)) |
+| L02 | Wrong password | "Incorrect email or password.", email kept | PASS ([screenshot](screenshots/login/L02-wrong-password.png)) |
+| L03 | Correct login | Redirect to dashboard listing bookings + enquiries | PASS ([screenshot](screenshots/login/L03-dashboard.png)) |
+| L04 | Open `admin.php` logged out | Redirect to login | PASS |
+| L05 | Log Out, then open `admin.php` | Redirect to login | PASS |
+| L06 | Post the login form without a CSRF token | Rejected ("session expired") | PASS |
+| L07 | Stored `O'Brien` on the dashboard | Shown as O'Brien (escaped in HTML) | PASS |
+
+`api-checks.sh` now runs 24 checks (8 of them for login). All 24 pass on a fresh Docker database.
+
+**Fix during testing:** a 60-character name pushed the Membership and Status columns off-screen. Table cells now wrap long text.

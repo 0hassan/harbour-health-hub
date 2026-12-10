@@ -51,4 +51,17 @@ check "F5 contact: apostrophe not encoded"  200 "Thank you, Liam O'Brien!" "${cu
 post book.php "{\"slot_id\":2,\"first_name\":\"$(long 60)\",\"last_name\":\"O'Neil\",\"email\":\"a@b.com\",\"phone\":\"$(long 20 1)\"}"
 check "Boundary: exactly-max lengths book"  200 'HHH-' "${curl_args[@]}"
 
+# Staff login (seed account from schema.sql)
+J=$(mktemp); U=admin@harbourhealthhub.com.au
+check "Login: dashboard locked when logged out" 302 '' "$B/admin.php"
+tok=$(curl -s -c "$J" "$B/login.php" | sed -n 's/.*name="csrf" value="\([a-f0-9]*\)".*/\1/p')
+check "Login: missing CSRF token rejected"      200 'session expired' -b "$J" -d "email=$U" --data-urlencode 'password=Admin123!' "$B/login.php"
+check "Login: wrong password rejected"          200 'Incorrect email or password' -b "$J" -d "csrf=$tok" -d "email=$U" -d 'password=wrong' "$B/login.php"
+check "Login: correct password → dashboard"     302 '' -b "$J" -c "$J" -d "csrf=$tok" -d "email=$U" --data-urlencode 'password=Admin123!' "$B/login.php"
+check "Dashboard lists bookings + enquiries"    200 'Contact enquiries (' -b "$J" "$B/admin.php"
+check "Dashboard escapes stored text"           200 'Liam O&#039;Brien' -b "$J" "$B/admin.php"
+check "Logout"                                  302 '' -b "$J" -c "$J" -d "csrf=$tok" "$B/logout.php"
+check "Dashboard locked after logout"           302 '' -b "$J" "$B/admin.php"
+rm -f "$J"
+
 exit $fail

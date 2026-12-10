@@ -9,7 +9,7 @@ A PHP 8 + MySQL 8 website. Pick **one** option below. Option A is the quickest i
 | File | Purpose |
 |------|---------|
 | `config.php` | Database settings (our "env" file). Defaults: host `localhost`, database `harbour_health_hub`, user `root`, password blank. Environment variables `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` override them. |
-| `schema.sql` | Creates the `harbour_health_hub` database, its 3 tables (`slots`, `bookings`, `contacts`) and sample booking slots |
+| `schema.sql` | Creates the `harbour_health_hub` database, its 4 tables (`slots`, `bookings`, `contacts`, `users`), sample booking slots and the staff login |
 | `docker-compose.yml`, `Dockerfile` | One-command setup (Option A) |
 | `docs/test-plan.md`, `TESTING.md` | Test plan (T01–T20) and testing guide |
 | `test-results/` | Test notes, screenshots, and `api-checks.sh` (API regression checks) |
@@ -75,12 +75,33 @@ If port 8080 or 3307 is already in use, change the left-hand number in `docker-c
    bash test-results/api-checks.sh http://localhost:8080/harbour-health-hub   # Docker
    bash test-results/api-checks.sh http://localhost/harbour-health-hub        # XAMPP
    ```
-   All 16 should print `PASS` on a freshly imported database.
+   All 24 should print `PASS` on a freshly imported database.
+
+## Staff login
+
+| | |
+|---|---|
+| Login page | `/harbour-health-hub/login.php` (also linked as **Staff Login** in the footer) |
+| Email | `admin@harbourhealthhub.com.au` |
+| Password | `Admin123!` |
+
+After logging in you land on the **Staff Dashboard** (`admin.php`), which lists bookings and contact enquiries. **Log Out** is at the top right. Opening `admin.php` while logged out sends you to the login page.
+
+To change the password, make a new hash and update the row:
+
+```bash
+php -r "echo password_hash('NewPassword', PASSWORD_DEFAULT);"            # XAMPP: C:\xampp\php\php.exe
+docker compose exec web php -r "echo password_hash('NewPassword', PASSWORD_DEFAULT);"   # Docker
+```
+```sql
+UPDATE users SET password_hash = '<paste hash>' WHERE email = 'admin@harbourhealthhub.com.au';
+```
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
+| Login says "Incorrect email or password" with the right details | The database was imported before the login was added. Re-import `schema.sql`, or run only its `users` section. |
 | "Database connection failed." | MySQL isn't running, or the details in `config.php` are wrong. With Docker, wait for `docker compose logs db` to show "ready for connections". |
 | No slots found for any date | Sample slots are created **relative to the day you import** (the next 1–7 days only). Re-import `schema.sql` (Docker: `docker compose down -v && docker compose up -d`). |
 | Page has no styling / links 404 | The site isn't at `/harbour-health-hub/`. Check the folder name and the URL. |

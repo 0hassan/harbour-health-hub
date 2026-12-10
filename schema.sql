@@ -58,6 +58,23 @@ CREATE TABLE IF NOT EXISTS `contacts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
+-- Table: users (staff accounts for the login / dashboard)
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `users` (
+  `id`            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name`          VARCHAR(100) NOT NULL,
+  `email`         VARCHAR(120) NOT NULL,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `created_at`    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Default staff login: admin@harbourhealthhub.com.au / Admin123!  (bcrypt hash; change it outside local testing)
+INSERT IGNORE INTO `users` (`name`, `email`, `password_hash`) VALUES
+('Admin', 'admin@harbourhealthhub.com.au', '$2y$10$AHhentNEfqN/jqCFdnmMI.LIeOaTx8mdjHNYrMDq9kR3dFPi7iID2');
+
+-- --------------------------------------------------------
 -- Seed: sample slots for the next 14 days
 -- --------------------------------------------------------
 INSERT INTO `slots` (`service`, `slot_date`, `slot_time`, `capacity`) VALUES

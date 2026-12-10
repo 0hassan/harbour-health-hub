@@ -23,6 +23,9 @@ A community wellness centre website built with PHP 8, MySQL and vanilla JS/CSS.
 | `about.php` | Mission, values, team, accessibility statement |
 | `booking.php` | AJAX slot picker + booking form |
 | `contact.php` | Contact/enquiry form |
+| `login.php` | Staff login (default: `admin@harbourhealthhub.com.au` / `Admin123!`) |
+| `admin.php` | Staff dashboard: bookings and enquiries (login required) |
+| `logout.php` | Ends the staff session (POST) |
 
 ## API Endpoints
 
